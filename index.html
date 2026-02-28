@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casper Cuisine | Best Pizza in Islamabad</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --gold: #D4AF37;
+            --gold-hover: #b5952f;
+            --black: #0a0a0a;
+            --dark-gray: #121212;
+            --light-gray: #1e1e1e;
+            --text-white: #f4f4f4;
+            --text-dim: #a0a0a0;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border-glass: rgba(212, 175, 55, 0.2);
+            --red-accent: #ff4d4d;
+            /* Naya color 89 button ke liye */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--black);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-subtitle {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            letter-spacing: 1px;
+        }
+
+        .gold-line {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 10px auto 0;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 1px solid var(--gold);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .btn-gold:hover {
+            background: transparent;
+            color: var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Naya 89 Button Style */
+        .btn-89 {
+            background: var(--red-accent);
+            border-color: var(--red-accent);
+            color: white;
+        }
+
+        .btn-89:hover {
+            background: transparent;
+            color: var(--red-accent);
+            box-shadow: 0 0 15px rgba(255, 77, 77, 0.4);
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .book-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.8rem;
+        }
+
+        .book-btn:hover {
+            background: var(--gold);
+            color: black;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            margin-bottom: 10px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            color: var(--text-white);
+            margin-bottom: 30px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+            animation: fadeInUp 1.2s ease;
+            flex-wrap: wrap;
+        }
+
+        /* --- WALLET MODAL STYLE --- */
+        #paymentModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--light-gray);
+            padding: 40px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid var(--gold);
+        }
+
+        .gateway-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--dark-gray);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .gateway-option:hover {
+            border-color: var(--gold);
+        }
+
+        .gateway-option img {
+            width: 70px;
+        }
+
+        /* --- Rest of your original styles (About, Menu, etc.) --- */
+        /* ... keeping them same ... */
+        .about {
+            background: var(--dark-gray);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            border-radius: 5px;
+            box-shadow: 20px 20px 0px var(--gold);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .rating-box {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-glass);
+        }
+
+        .rating-box i {
+            color: var(--gold);
+            margin-right: 8px;
+        }
+
+        .rating-box span {
+            color: var(--gold);
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--light-gray);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .menu-img-wrapper {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-img-wrapper img {
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-card:hover .menu-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .menu-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .menu-content h4 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--text-white);
+        }
+
+        .menu-price {
+            font-size: 1.2rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .menu-desc {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            line-height: 1.5;
+        }
+
+        .services {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=2069&auto=format&fit=crop');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .services-container {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glass);
+            padding: 50px;
+            border-radius: 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-box {
+            text-align: center;
+            padding: 30px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .service-box i {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-section {
+            background: var(--black);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            background: var(--dark-gray);
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--border-glass);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .info-item i {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-right: 20px;
+            margin-top: 5px;
+        }
+
+        .info-item h4 {
+            color: var(--text-white);
+            margin-bottom: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+        }
+
+        .info-item p {
+            color: var(--text-dim);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            color: var(--text-white);
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: var(--gold);
+            outline: none;
+        }
+
+        .input-group textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #050505;
+            padding: 60px 0 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-desc {
+            color: var(--text-dim);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-white);
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-dim);
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* --- UTILITY CLASSES FOR INLINE REPLACEMENT --- */
+        .glass-box {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glass);
+            padding: 50px;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .wallet-icon {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .wallet-balance-text {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .gold-text {
+            color: var(--gold);
+        }
+
+        .wallet-desc {
+            color: var(--text-dim);
+            margin-bottom: 30px;
+        }
+
+        .w-100 {
+            width: 100%;
+        }
+
+        .modal-title {
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .cancel-btn {
+            margin-top: 15px;
+            width: 100%;
+            border-color: #555;
+            color: #aaa;
+        }
+
+        .about-desc {
+            color: #a0a0a0;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* --- MOBILE MENU ICON --- */
+        .menu-toggle {
+            display: none;
+            color: var(--gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 992px) {
+
+            .about-grid,
+            .services-container,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 10, 0.95);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                gap: 0;
+                text-align: center;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .nav-links.active {
+                max-height: 400px;
+            }
+
+            .nav-links li {
+                padding: 15px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+
+            .book-btn {
+                display: none;
+            }
+
+            /* Hide balance button on mobile header to save space */
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav class="nav-container">
+                <a href="#" class="logo">Casper Cuisine</a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#wallet">Wallet</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="#wallet" class="book-btn">Balance: Rs 0</a>
+                <div class="menu-toggle" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Casper Cuisine</h1>
+                <p>Best Pizza in Islamabad</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-gold">View Menu</a>
+                    <a href="#menu" class="btn btn-89">89 Special</a>
+                    <a href="#wallet" class="btn btn-outline">My Wallet</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="wallet" class="section-padding" style="background: var(--black);">
+        <div class="container text-center">
+            <h2 class="section-title">Casper Wallet</h2>
+            <div class="gold-line"></div>
+            <p class="section-subtitle">Recharge and Get Instant Cashback</p>
+
+            <div class="glass-box">
+                <i class="fas fa-wallet wallet-icon"></i>
+                <h3 class="wallet-balance-text">Balance: <span class="gold-text">Rs 0.00</span></h3>
+                <p class="wallet-desc">Direct website orders par payein 10% izafi balance.</p>
+                <button onclick="openPayment()" class="btn btn-gold w-100">Recharge Now</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="paymentModal">
+        <div class="modal-content">
+            <h3 class="modal-title">Select Payment Method</h3>
+            <p style="color: var(--text-dim); margin-bottom: 20px; font-size: 0.9rem;">You will be redirected to the
+                secure payment portal.</p>
+
+            <a href="https://easypay.easypaisa.com.pk/easypay/" target="_blank" class="gateway-option"
+                style="text-decoration: none;">
+                <span>EasyPaisa (Live Portal)</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/bf/Easypaisa_logo.png" alt="EasyPaisa">
+            </a>
+
+            <a href="https://sandbox.jazzcash.com.pk/CustomerPortal/" target="_blank" class="gateway-option"
+                style="text-decoration: none;">
+                <span>JazzCash (Live Portal)</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/JazzCash_logo.png" alt="JazzCash">
+            </a>
+
+            <button onclick="closePayment()" class="btn btn-outline cancel-btn">Cancel</button>
+        </div>
+    </div>
+
+    <section id="about" class="about section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=2070&auto=format&fit=crop"
+                        class="about-img" alt="Casper Cuisine Interior">
+                </div>
+                <div class="about-text">
+                    <div class="rating-box">
+                        <i class="fas fa-star"></i>
+                        <span>4.7</span> (280 Reviews)
+                    </div>
+                    <h3>Premium Dining Experience in Soan Gardens</h3>
+                    <p class="about-desc">
+                        Enjoy delicious pizzas, juicy burgers, and crispy fried chicken in a cozy atmosphere.
+                    </p>
+                    <a href="#contact" class="btn btn-gold">Reserve Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="section-padding">
+        <div class="container text-center">
+            <h2 class="section-title">Popular Menu</h2>
+            <div class="gold-line"></div>
+            <p class="section-subtitle">Customer Favorites</p>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="menu-img-wrapper"><img
+                            src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=2070&auto=format&fit=crop"
+                            alt="Zinger Burger"></div>
+                    <div class="menu-content">
+                        <h4>Zinger Burger</h4>
+                        <span class="menu-price">Rs 850</span>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-img-wrapper"><img
+                            src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2070&auto=format&fit=crop"
+                            alt="Kurshik Pizza"></div>
+                    <div class="menu-content">
+                        <h4>Kurshik Pizza</h4>
+                        <span class="menu-price">Rs 1,650</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section section-padding">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Get in Touch</h2>
+                <div class="gold-line"></div>
+                <p class="section-subtitle">Reserve your table or order online</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Our Location</h4>
+                            <p>Main Boulevard, Soan Gardens, Islamabad</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Phone Number</h4>
+                            <p>0300 1234567</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Address</h4>
+                            <p>info@caspercuisine.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Opening Hours</h4>
+                            <p>Mon - Sun: 12:00 PM - 12:00 AM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <form class="contact-form">
+                        <div class="input-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" placeholder="Subject" required>
+                        </div>
+                        <div class="input-group">
+                            <textarea placeholder="Your Message or Reservation Details" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-gold w-100">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo footer-logo">Casper Cuisine</a>
+                    <p class="footer-desc">Experience the true taste of premium pizza, crispy broast, and juicy burgers
+                        in the heart of Soan Gardens, Islamabad.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#wallet">Casper Wallet</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#">Franchise Inquiries</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Casper Cuisine. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            let icon = mobileMenuBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close menu when a link is clicked (Mobile)
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Payment Modal Functions
+        function openPayment() {
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+        function closePayment() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+    </script>
+
+</body>
+
+</html>
